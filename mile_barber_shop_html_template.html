@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mile Barber Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+    body { background:#0f0f0f; color:#fff; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:20px 40px; background:#000; position:sticky; top:0; }
+    header h1 { color:#d4af37; }
+    nav a { margin:0 15px; text-decoration:none; color:#fff; }
+    .btn { background:#d4af37; color:#000; padding:10px 20px; border:none; cursor:pointer; border-radius:5px; }
+    .hero { height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:#1a1a1a; }
+    .section { padding:60px 40px; }
+    .section h2 { margin-bottom:20px; color:#d4af37; }
+    .services, .barbers, .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; }
+    .card { background:#1a1a1a; padding:20px; border-radius:10px; }
+    .booking form { display:grid; gap:15px; max-width:500px; }
+    input, select { padding:12px; border:none; border-radius:5px; }
+    footer { background:#000; padding:40px; text-align:center; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Mile Barber Shop</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#barbers">Barbers</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#booking" class="btn">Book Now</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h2>Premium Grooming Experience</h2>
+  <p>Exclusive haircut for modern gentlemen</p>
+  <button class="btn">Book Now</button>
+</section>
+
+<section class="section" id="services">
+  <h2>Services & Pricing</h2>
+  <div class="services">
+    <div class="card">Haircut Premium - Rp 100K</div>
+    <div class="card">Beard Trim - Rp 50K</div>
+    <div class="card">Hair Coloring - Rp 250K</div>
+    <div class="card">Full Grooming - Rp 300K</div>
+  </div>
+</section>
+
+<section class="section" id="barbers">
+  <h2>Our Barbers</h2>
+  <div class="barbers">
+    <div class="card">Barber 1</div>
+    <div class="card">Barber 2</div>
+    <div class="card">Barber 3</div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <div class="card">Photo</div>
+    <div class="card">Photo</div>
+    <div class="card">Photo</div>
+  </div>
+</section>
+
+<section class="section booking" id="booking">
+  <h2>Book Appointment</h2>
+  <form>
+    <select>
+      <option>Select Service</option>
+    </select>
+    <select>
+      <option>Select Barber</option>
+    </select>
+    <input type="date" />
+    <input type="time" />
+    <input type="text" placeholder="Your Name" />
+    <input type="tel" placeholder="Phone Number" />
+    <button class="btn">Confirm Booking</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Mile Barber Shop - Premium Barber Experience</p>
+</footer>
+
+<script>
+  const form = document.querySelector(".booking form");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const service = form.querySelectorAll("select")[0].value;
+    const barber = form.querySelectorAll("select")[1].value;
+    const date = form.querySelector("input[type='date']").value;
+    const time = form.querySelector("input[type='time']").value;
+    const name = form.querySelector("input[type='text']").value;
+    const phone = form.querySelector("input[type='tel']").value;
+
+    const message = `Halo Mile Barber Shop,%0A%0ASaya ingin booking:%0A` +
+      `Nama: ${name}%0A` +
+      `No HP: ${phone}%0A` +
+      `Layanan: ${service}%0A` +
+      `Barber: ${barber}%0A` +
+      `Tanggal: ${date}%0A` +
+      `Jam: ${time}`;
+
+    const whatsappNumber = "628xxxxxxxxxx"; // GANTI DENGAN NOMOR WA
+    const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+    window.open(url, "_blank");
+  });
+</script>
+
+</body>
+</html>
